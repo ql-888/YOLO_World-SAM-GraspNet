@@ -1,0 +1,43 @@
+# Model weights (too large for GitHub)
+*.pt
+*.pth
+*.onnx
+*.bin
+
+# API keys and secrets
+api_key.txt
+*.env
+*.secret
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Claude
+.claude/
+
+# Logs
+logs/
+
+# Results / outputs
+results/
+
+# Scene memory
+scene_memory/
+
+# Point cloud data
+*.ply
+*.npy
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/

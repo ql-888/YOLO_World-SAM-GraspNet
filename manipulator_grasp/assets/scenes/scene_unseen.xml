@@ -1,0 +1,479 @@
+<mujoco model="scene_conveyor">
+
+    <include file="../universal_robots_ur5e/ur5e_conveyor.xml" />
+    <include file="../robotiq_2f85/2f85.xml" />
+
+    <compiler angle="radian" autolimits="true" />
+	
+    <option timestep="0.002" integrator="implicitfast" solver="PGS" gravity="0 0 -9.82"
+            cone="elliptic">
+    </option>
+
+    <statistic center="1.8 1.1 1.7" extent="0.8" meansize="0.08" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0" />
+        <rgba haze="0.15 0.25 0.35 1" />
+		<global azimuth="210" elevation="-35" offheight="1280" offwidth="1280"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+                 height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+                 rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+                  reflectance="0.2" />
+
+        <!-- Conveyor Material -->
+        <material name="conveyor_mat" rgba="0.1 0.1 0.1 1" reflectance="0.5"/>
+        <material name="bin_mat" rgba="0.0 0.0 1.0 1" reflectance="0.5"/> <!-- Blue Bin -->
+        <material name="red_box_mat" rgba="1.0 0.0 0.0 1" reflectance="0.5"/> <!-- Red Box -->
+
+		<!-- D435i Camera Meshes (MuJoCo-compatible OBJ format) -->
+		<!-- Using bright red color for easy visibility -->
+		<material name="d435i_Black_Acrylic" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_Cameras_Gray" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Emitter_Lens" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Lens" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Rim" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_Metal_Casing" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_RGB_Pupil" rgba="1.0 0.0 0.0 1"/>
+		
+		<mesh file="../realsense_d435/d435i_0.obj"/>
+		<mesh file="../realsense_d435/d435i_1.obj"/>
+		<mesh file="../realsense_d435/d435i_2.obj"/>
+		<mesh file="../realsense_d435/d435i_3.obj"/>
+		<mesh file="../realsense_d435/d435i_4.obj"/>
+		<mesh file="../realsense_d435/d435i_5.obj"/>
+		<mesh file="../realsense_d435/d435i_6.obj"/>
+		<mesh file="../realsense_d435/d435i_7.obj"/>
+		<mesh file="../realsense_d435/d435i_8.obj"/>
+		
+		<!-- Camera Mounting Bracket -->
+		<mesh name="bracket" file="../camera_bracket/bracket.stl"/>
+		<material name="bracket_material" rgba="0.7 0.7 0.7 1"/>
+    
+        <texture name="000_black_marker_tex" type="2d" file="../unseen_objects_40/000_black_marker/texture_map.png" />
+        <material name="000_black_marker_mat" texture="000_black_marker_tex" specular="0.5" shininess="0.5" />
+        <mesh name="000_black_marker_visual" file="../unseen_objects_40/000_black_marker/textured.obj" />
+        <mesh name="000_black_marker_col" file="../unseen_objects_40/000_black_marker/textured_vhacd.obj" />
+
+        <texture name="002_blue_moon_tex" type="2d" file="../unseen_objects_40/002_blue_moon/texture_map.png" />
+        <material name="002_blue_moon_mat" texture="002_blue_moon_tex" specular="0.5" shininess="0.5" />
+        <mesh name="002_blue_moon_visual" file="../unseen_objects_40/002_blue_moon/textured.obj" />
+        <mesh name="002_blue_moon_col" file="../unseen_objects_40/002_blue_moon/textured_vhacd.obj" />
+
+        <texture name="003_gelatin_box_tex" type="2d" file="../unseen_objects_40/003_gelatin_box/texture_map.png" />
+        <material name="003_gelatin_box_mat" texture="003_gelatin_box_tex" specular="0.5" shininess="0.5" />
+        <mesh name="003_gelatin_box_visual" file="../unseen_objects_40/003_gelatin_box/textured.obj" />
+        <mesh name="003_gelatin_box_col" file="../unseen_objects_40/003_gelatin_box/textured_vhacd.obj" />
+
+        <texture name="004_magic_clean_tex" type="2d" file="../unseen_objects_40/004_magic_clean/texture_map.png" />
+        <material name="004_magic_clean_mat" texture="004_magic_clean_tex" specular="0.5" shininess="0.5" />
+        <mesh name="004_magic_clean_visual" file="../unseen_objects_40/004_magic_clean/textured.obj" />
+        <mesh name="004_magic_clean_col" file="../unseen_objects_40/004_magic_clean/textured_vhacd.obj" />
+
+        <texture name="005_pink_tea_box_tex" type="2d" file="../unseen_objects_40/005_pink_tea_box/texture_map.png" />
+        <material name="005_pink_tea_box_mat" texture="005_pink_tea_box_tex" specular="0.5" shininess="0.5" />
+        <mesh name="005_pink_tea_box_visual" file="../unseen_objects_40/005_pink_tea_box/textured.obj" />
+        <mesh name="005_pink_tea_box_col" file="../unseen_objects_40/005_pink_tea_box/textured_vhacd.obj" />
+
+        <texture name="006_red_marker_tex" type="2d" file="../unseen_objects_40/006_red_marker/texture_map.png" />
+        <material name="006_red_marker_mat" texture="006_red_marker_tex" specular="0.5" shininess="0.5" />
+        <mesh name="006_red_marker_visual" file="../unseen_objects_40/006_red_marker/textured.obj" />
+        <mesh name="006_red_marker_col" file="../unseen_objects_40/006_red_marker/textured_vhacd.obj" />
+
+        <texture name="007_remote_controller_1_tex" type="2d" file="../unseen_objects_40/007_remote_controller_1/texture_map.png" />
+        <material name="007_remote_controller_1_mat" texture="007_remote_controller_1_tex" specular="0.5" shininess="0.5" />
+        <mesh name="007_remote_controller_1_visual" file="../unseen_objects_40/007_remote_controller_1/textured.obj" />
+        <mesh name="007_remote_controller_1_col" file="../unseen_objects_40/007_remote_controller_1/textured_vhacd.obj" />
+
+        <texture name="008_repellent_tex" type="2d" file="../unseen_objects_40/008_repellent/texture_map.png" />
+        <material name="008_repellent_mat" texture="008_repellent_tex" specular="0.5" shininess="0.5" />
+        <mesh name="008_repellent_visual" file="../unseen_objects_40/008_repellent/textured.obj" />
+        <mesh name="008_repellent_col" file="../unseen_objects_40/008_repellent/textured_vhacd.obj" />
+
+        <texture name="009_shampoo_tex" type="2d" file="../unseen_objects_40/009_shampoo/texture_map.png" />
+        <material name="009_shampoo_mat" texture="009_shampoo_tex" specular="0.5" shininess="0.5" />
+        <mesh name="009_shampoo_visual" file="../unseen_objects_40/009_shampoo/textured.obj" />
+        <mesh name="009_shampoo_col" file="../unseen_objects_40/009_shampoo/textured_vhacd.obj" />
+
+        <texture name="010_small_clamp_tex" type="2d" file="../unseen_objects_40/010_small_clamp/texture_map.png" />
+        <material name="010_small_clamp_mat" texture="010_small_clamp_tex" specular="0.5" shininess="0.5" />
+        <mesh name="010_small_clamp_visual" file="../unseen_objects_40/010_small_clamp/textured.obj" />
+        <mesh name="010_small_clamp_col" file="../unseen_objects_40/010_small_clamp/textured_vhacd.obj" />
+</asset>
+...
+    <worldbody>
+		<light pos="1.3 0.7 2.5" dir="0 0 -1" directional="true" />
+		<geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+		
+        <!-- Axes -->
+		<geom name="x-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 1 0 0" size="0.01" rgba="1 0 0 1" />
+		<geom name="y-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 1 0" size="0.01" rgba="0 1 0 1" />
+		<geom name="z-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 0 1" size="0.01" rgba="0 0 1 1" />
+
+        <!-- Mocap for debugging -->
+		<body name="mocap" mocap="true" pos="0.8 0.6 0.74">
+			<geom name="mocap" type="sphere" size="0.000001"/>
+		</body>
+
+        <!-- Conveyor Belt -->
+        <!-- Robot Base at Z=0. -->
+        <!-- Conveyor relative to Robot Base in ROS was Z=-0.2. -->
+        <!-- But MuJoCo floor is Z=0. Robot is at Z=0. -->
+        <!-- Let's put Conveyor on Floor (Z=0). Height 0.2. Center Z=0.1. -->
+        
+        <body name="belt_tile_0" pos="-1.650 -0.1 0.2">
+            <joint name="belt_joint_0" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_1" pos="-1.550 -0.1 0.2">
+            <joint name="belt_joint_1" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_2" pos="-1.450 -0.1 0.2">
+            <joint name="belt_joint_2" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_3" pos="-1.350 -0.1 0.2">
+            <joint name="belt_joint_3" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_4" pos="-1.250 -0.1 0.2">
+            <joint name="belt_joint_4" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_5" pos="-1.150 -0.1 0.2">
+            <joint name="belt_joint_5" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_6" pos="-1.050 -0.1 0.2">
+            <joint name="belt_joint_6" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_7" pos="-0.950 -0.1 0.2">
+            <joint name="belt_joint_7" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_8" pos="-0.850 -0.1 0.2">
+            <joint name="belt_joint_8" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_9" pos="-0.750 -0.1 0.2">
+            <joint name="belt_joint_9" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_10" pos="-0.650 -0.1 0.2">
+            <joint name="belt_joint_10" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_11" pos="-0.550 -0.1 0.2">
+            <joint name="belt_joint_11" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_12" pos="-0.450 -0.1 0.2">
+            <joint name="belt_joint_12" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_13" pos="-0.350 -0.1 0.2">
+            <joint name="belt_joint_13" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_14" pos="-0.250 -0.1 0.2">
+            <joint name="belt_joint_14" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_15" pos="-0.150 -0.1 0.2">
+            <joint name="belt_joint_15" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_16" pos="-0.050 -0.1 0.2">
+            <joint name="belt_joint_16" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_17" pos="0.050 -0.1 0.2">
+            <joint name="belt_joint_17" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_18" pos="0.150 -0.1 0.2">
+            <joint name="belt_joint_18" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_19" pos="0.250 -0.1 0.2">
+            <joint name="belt_joint_19" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_20" pos="0.350 -0.1 0.2">
+            <joint name="belt_joint_20" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_21" pos="0.450 -0.1 0.2">
+            <joint name="belt_joint_21" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_22" pos="0.550 -0.1 0.2">
+            <joint name="belt_joint_22" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_23" pos="0.650 -0.1 0.2">
+            <joint name="belt_joint_23" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_24" pos="0.750 -0.1 0.2">
+            <joint name="belt_joint_24" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_25" pos="0.850 -0.1 0.2">
+            <joint name="belt_joint_25" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_26" pos="0.950 -0.1 0.2">
+            <joint name="belt_joint_26" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_27" pos="1.050 -0.1 0.2">
+            <joint name="belt_joint_27" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_28" pos="1.150 -0.1 0.2">
+            <joint name="belt_joint_28" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_29" pos="1.250 -0.1 0.2">
+            <joint name="belt_joint_29" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_30" pos="1.350 -0.1 0.2">
+            <joint name="belt_joint_30" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_31" pos="1.450 -0.1 0.2">
+            <joint name="belt_joint_31" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_32" pos="1.550 -0.1 0.2">
+            <joint name="belt_joint_32" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_33" pos="1.650 -0.1 0.2">
+            <joint name="belt_joint_33" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_34" pos="1.750 -0.1 0.2">
+            <joint name="belt_joint_34" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_35" pos="1.850 -0.1 0.2">
+            <joint name="belt_joint_35" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_36" pos="1.950 -0.1 0.2">
+            <joint name="belt_joint_36" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_37" pos="2.050 -0.1 0.2">
+            <joint name="belt_joint_37" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_38" pos="2.150 -0.1 0.2">
+            <joint name="belt_joint_38" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_39" pos="2.250 -0.1 0.2">
+            <joint name="belt_joint_39" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_40" pos="2.350 -0.1 0.2">
+            <joint name="belt_joint_40" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_41" pos="2.450 -0.1 0.2">
+            <joint name="belt_joint_41" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_42" pos="2.550 -0.1 0.2">
+            <joint name="belt_joint_42" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_43" pos="2.650 -0.1 0.2">
+            <joint name="belt_joint_43" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_44" pos="2.750 -0.1 0.2">
+            <joint name="belt_joint_44" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_45" pos="2.850 -0.1 0.2">
+            <joint name="belt_joint_45" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_46" pos="2.950 -0.1 0.2">
+            <joint name="belt_joint_46" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_47" pos="3.050 -0.1 0.2">
+            <joint name="belt_joint_47" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_48" pos="3.150 -0.1 0.2">
+            <joint name="belt_joint_48" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+        <body name="belt_tile_49" pos="3.250 -0.1 0.2">
+            <joint name="belt_joint_49" type="slide" axis="1 0 0" damping="100"/>
+            <geom type="box" size="0.048 0.5 0.01" material="conveyor_mat" condim="6" friction="2.0 0.1 0.01"/>
+        </body>
+
+
+        <!-- Collection Bin -->
+        <!-- Bin on floor. -->
+        <body name="bin" pos="0.3 0.7 0.0">
+            <!-- Bottom -->
+            <geom name="bin_bottom" type="box" size="0.2 0.2 0.01" pos="0 0 0.01" material="bin_mat"/>
+            <!-- Walls (Height 0.1m, Thickness 0.01m) -->
+            <geom name="bin_left" type="box" size="0.01 0.2 0.05" pos="-0.19 0 0.06" material="bin_mat"/>
+            <geom name="bin_right" type="box" size="0.01 0.2 0.05" pos="0.19 0 0.06" material="bin_mat"/>
+            <geom name="bin_front" type="box" size="0.2 0.01 0.05" pos="0 -0.19 0.06" material="bin_mat"/>
+            <geom name="bin_back" type="box" size="0.2 0.01 0.05" pos="0 0.19 0.06" material="bin_mat"/>
+        </body>
+
+        <!-- Red Box (Target) -->
+        <!-- On Conveyor. Z = ConveyorHeight(0.2) + HalfBoxHeight(0.0125) = 0.2125 -->
+        <body name="red_box_1" pos="0.8 -0.1 0.215" quat="1 0 0 0">
+            <freejoint/> <!-- Allows it to move -->
+            <geom name="red_box_1" type="box" size="0.05 0.0375 0.0125" material="red_box_mat" condim="4" friction="1 1 0.001" mass="0.05"/>
+        </body>
+
+        <body name="red_box_2" pos="0.9 -0.2 0.215" quat="0.7071 0 0 0.7071">
+            <freejoint/>
+            <geom name="red_box_2" type="box" size="0.05 0.0375 0.0125" material="red_box_mat" condim="4" friction="1 1 0.001" mass="0.05"/>
+        </body>
+
+    
+        <body name="000_black_marker" pos="-0.945 -0.086 0.300" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="000_black_marker_visual" type="mesh" mesh="000_black_marker_visual" material="000_black_marker_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="000_black_marker_col" type="mesh" mesh="000_black_marker_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="002_blue_moon" pos="-1.012 -0.175 0.620" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="002_blue_moon_visual" type="mesh" mesh="002_blue_moon_visual" material="002_blue_moon_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="002_blue_moon_col" type="mesh" mesh="002_blue_moon_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="003_gelatin_box" pos="-0.933 -0.097 0.780" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="003_gelatin_box_visual" type="mesh" mesh="003_gelatin_box_visual" material="003_gelatin_box_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="003_gelatin_box_col" type="mesh" mesh="003_gelatin_box_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="004_magic_clean" pos="-0.975 -0.077 0.940" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="004_magic_clean_visual" type="mesh" mesh="004_magic_clean_visual" material="004_magic_clean_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="004_magic_clean_col" type="mesh" mesh="004_magic_clean_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="005_pink_tea_box" pos="-0.992 -0.129 1.100" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="005_pink_tea_box_visual" type="mesh" mesh="005_pink_tea_box_visual" material="005_pink_tea_box_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="005_pink_tea_box_col" type="mesh" mesh="005_pink_tea_box_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="006_red_marker" pos="-1.077 -0.068 1.260" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="006_red_marker_visual" type="mesh" mesh="006_red_marker_visual" material="006_red_marker_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="006_red_marker_col" type="mesh" mesh="006_red_marker_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="007_remote_controller_1" pos="-0.938 -0.070 1.420" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="007_remote_controller_1_visual" type="mesh" mesh="007_remote_controller_1_visual" material="007_remote_controller_1_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="007_remote_controller_1_col" type="mesh" mesh="007_remote_controller_1_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="008_repellent" pos="-0.957 -0.108 1.580" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="008_repellent_visual" type="mesh" mesh="008_repellent_visual" material="008_repellent_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="008_repellent_col" type="mesh" mesh="008_repellent_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="009_shampoo" pos="-1.068 -0.058 1.740" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="009_shampoo_visual" type="mesh" mesh="009_shampoo_visual" material="009_shampoo_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="009_shampoo_col" type="mesh" mesh="009_shampoo_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="010_small_clamp" pos="-1.048 -0.165 1.900" quat="1 0 0 0">
+            <freejoint/>
+            <geom name="010_small_clamp_visual" type="mesh" mesh="010_small_clamp_visual" material="010_small_clamp_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="010_small_clamp_col" type="mesh" mesh="010_small_clamp_col" condim="6" friction="1.5 0.1 0.002" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+</worldbody>
+
+    <contact>
+		<exclude body1="flange" body2="2f85_base" />
+		<exclude body1="wrist_3_link" body2="2f85_base" />
+		<exclude body1="wrist_2_link" body2="2f85_base" />
+	</contact>
+
+	<equality>
+		<weld name="attach" body1="flange" body2="2f85_base" relpose="0 0.0064 0.0635 1 0 0 0" active="true" />
+		<weld name="attach_mocap" body1="mocap" body2="ur5e_base" active="false" />
+	</equality>
+
+</mujoco>

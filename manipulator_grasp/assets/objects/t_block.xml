@@ -1,0 +1,24 @@
+<mujoco model="t_block_obj">
+  <compiler angle="radian"/>
+  <option impratio="1"/>
+
+  <asset>
+    <material name="t_block_mat" rgba="0.9 0.3 0.3 1"/>
+  </asset>
+
+  <worldbody>
+    <!-- 初始放在桌面上；如桌面 z=0.74，T块总厚度 0.04 => 放置 z=0.74+0.02=0.76 -->
+    <body name="T_block" pos="0.88 0.62 0.76" quat="1 0 0 0">
+      <joint name="t_block_free" type="free" damping="0.0005"/>
+
+      <!-- 竖杆：0.02 x 0.02 x 0.04（size 是半边长，所以下面写 0.01 0.01 0.02） -->
+      <geom name="t_leg" type="box" size="0.01 0.01 0.02" pos="0 0 0"
+            material="t_block_mat" density="700" friction="0.9 0.005 0.002"/>
+
+      <!-- 横梁：0.06 x 0.02 x 0.02 放在“上面”一点：pos z=+0.02（竖杆半高） -->
+      <!-- 同理 half-size: 0.03 0.01 0.01 -->
+      <geom name="t_cap" type="box" size="0.03 0.01 0.01" pos="0 0 0.02"
+            material="t_block_mat" density="700" friction="0.9 0.005 0.002"/>
+    </body>
+  </worldbody>
+</mujoco>

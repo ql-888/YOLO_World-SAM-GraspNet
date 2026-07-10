@@ -1,0 +1,22 @@
+<robot name="pink_tea_box">
+	<link name="_name">
+		<visual>
+			<origin xyz="-0.00010955031870000262 -4.6076892028167895e-05 0.00029561334722305957" rpy="0 0 0" />
+			<geometry>
+				<mesh filename="005_pink_tea_box/collision.obj" scale="1 1 1" />
+			</geometry>
+			<material name="texture">
+				<color rgba="1.0 1.0 1.0 1.0" />
+			</material>
+		</visual>
+		<collision>
+			<geometry>
+				<mesh filename="005_pink_tea_box/collision_vhacd.obj" scale="1 1 1" />
+			</geometry>
+		<origin xyz="-0.00010955031870000262 -4.6076892028167895e-05 0.00029561334722305957" rpy="0 0 0" /></collision>
+		<inertial>
+			<mass value="1.0" />
+			<inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+		</inertial>
+	</link>
+</robot>

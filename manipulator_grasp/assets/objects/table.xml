@@ -1,0 +1,19 @@
+<mujoco model="table_obj">
+  <compiler angle="radian"/>
+  <option impratio="1"/>
+
+  <asset>
+    <!-- 任选其一：OBJ 或 STL（保留其一，另一个注释） -->
+    <mesh name="TableMesh" file="../table/sigmund_table.obj" scale="0.001 0.001 0.001"/>
+    <material name="table_mat" rgba="0.6 0.6 0.6 1"/>
+  </asset>
+
+  <worldbody>
+    <!-- 桌子是静态物体：不加 joint。pos 为桌子参考点（通常是网格坐标原点）在世界系的位置。 -->
+    <!-- 假设桌面高度目标为 z = 0.74（请按实际网格原点修正 pos 和/或 scale） -->
+    <body name="Table" pos="0.80 0.70 0.72" quat="1 0 0 0">
+      <geom name="table_geom" type="mesh" mesh="TableMesh" material="table_mat"
+            condim="3" friction="1.0 0.005 0.002" density="1000"/>
+    </body>
+  </worldbody>
+</mujoco>

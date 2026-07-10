@@ -1,0 +1,291 @@
+<mujoco model="scene_llm_explore">
+    <!-- 
+    场景说明：LLM自适应探索场景（花露水版本）
+    - 花露水(obj_008 / 008_repellent) 被放置在中心，被瓶子包围遮挡
+    - 目标：通过NBV探索暴露花露水瓶身，然后抓取
+    - 花露水特征：上头细(瓶盖)、下半粗(瓶身)，优先暴露并抓取瓶身
+    -->
+
+    <include file="../universal_robots_ur5e/ur5e.xml" />
+    <include file="../robotiq_2f85/2f85.xml" />
+
+    <compiler angle="radian" autolimits="true" />
+
+    <option timestep="0.002" integrator="implicitfast" solver="PGS" gravity="0 0 -9.82"
+            cone="elliptic">
+    </option>
+
+    <statistic center="1.0 0.7 0.5" extent="0.8" meansize="0.08" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0" />
+        <rgba haze="0.15 0.25 0.35 1" />
+		<global azimuth="210" elevation="-35" offheight="1280" offwidth="1280"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+                 height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+                 rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+                  reflectance="0.02" />
+
+        <mesh name ="table" file="../table/sigmund_table.stl" scale= "1 1 1"/>
+
+		<!-- D435i Camera Materials -->
+		<material name="d435i_Black_Acrylic" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_Cameras_Gray" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Emitter_Lens" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Lens" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Rim" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_Metal_Casing" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_RGB_Pupil" rgba="1.0 0.0 0.0 1"/>
+
+		<mesh file="../realsense_d435/d435i_0.obj"/>
+		<mesh file="../realsense_d435/d435i_1.obj"/>
+		<mesh file="../realsense_d435/d435i_2.obj"/>
+		<mesh file="../realsense_d435/d435i_3.obj"/>
+		<mesh file="../realsense_d435/d435i_4.obj"/>
+		<mesh file="../realsense_d435/d435i_5.obj"/>
+		<mesh file="../realsense_d435/d435i_6.obj"/>
+		<mesh file="../realsense_d435/d435i_7.obj"/>
+		<mesh file="../realsense_d435/d435i_8.obj"/>
+
+		<!-- Camera Mounting Bracket -->
+		<mesh name="bracket" file="../camera_bracket/bracket.stl"/>
+		<material name="bracket_material" rgba="0.7 0.7 0.7 1"/>
+
+		<!-- Unseen Objects -->
+
+		<!-- 000: 黑色马克笔 -->
+		<texture name="000_black_marker_tex" type="2d" file="../unseen_objects_40/000_black_marker/texture_map.png" />
+		<material name="000_black_marker_mat" texture="000_black_marker_tex" specular="0.5" shininess="0.5" />
+		<mesh name="000_black_marker_visual" file="../unseen_objects_40/000_black_marker/textured.obj" />
+		<mesh name="000_black_marker_col" file="../unseen_objects_40/000_black_marker/textured_vhacd.obj" />
+
+		<!-- 001: 漂白清洁剂 -->
+		<material name="001_bleach_cleanser_mat" rgba="0.9 0.9 0.9 1" specular="0.5" shininess="0.5" />
+		<mesh name="001_bleach_cleanser_visual" file="../unseen_objects_40/001_bleach_cleanser/textured.obj" />
+		<mesh name="001_bleach_cleanser_col" file="../unseen_objects_40/001_bleach_cleanser/textured_vhacd.obj" />
+
+		<!-- 002: 蓝月亮洗手液 -->
+		<texture name="002_blue_moon_tex" type="2d" file="../unseen_objects_40/002_blue_moon/texture_map.png" />
+		<material name="002_blue_moon_mat" texture="002_blue_moon_tex" specular="0.5" shininess="0.5" />
+		<mesh name="002_blue_moon_visual" file="../unseen_objects_40/002_blue_moon/textured.obj" />
+		<mesh name="002_blue_moon_col" file="../unseen_objects_40/002_blue_moon/textured_vhacd.obj" />
+
+		<!-- 003: 明胶盒 -->
+		<texture name="003_gelatin_box_tex" type="2d" file="../unseen_objects_40/003_gelatin_box/texture_map.png" />
+		<material name="003_gelatin_box_mat" texture="003_gelatin_box_tex" specular="0.5" shininess="0.5" />
+		<mesh name="003_gelatin_box_visual" file="../unseen_objects_40/003_gelatin_box/textured.obj" />
+		<mesh name="003_gelatin_box_col" file="../unseen_objects_40/003_gelatin_box/textured_vhacd.obj" />
+
+		<!-- 004: 魔术清洁剂 -->
+		<texture name="004_magic_clean_tex" type="2d" file="../unseen_objects_40/004_magic_clean/texture_map.png" />
+		<material name="004_magic_clean_mat" texture="004_magic_clean_tex" specular="0.5" shininess="0.5" />
+		<mesh name="004_magic_clean_visual" file="../unseen_objects_40/004_magic_clean/textured.obj" />
+		<mesh name="004_magic_clean_col" file="../unseen_objects_40/004_magic_clean/textured_vhacd.obj" />
+
+		<!-- 005: 粉色茶盒 -->
+		<texture name="005_pink_tea_box_tex" type="2d" file="../unseen_objects_40/005_pink_tea_box/texture_map.png" />
+		<material name="005_pink_tea_box_mat" texture="005_pink_tea_box_tex" specular="0.5" shininess="0.5" />
+		<mesh name="005_pink_tea_box_visual" file="../unseen_objects_40/005_pink_tea_box/textured.obj" />
+		<mesh name="005_pink_tea_box_col" file="../unseen_objects_40/005_pink_tea_box/textured_vhacd.obj" />
+
+		<!-- 006: 红色马克笔 -->
+		<texture name="006_red_marker_tex" type="2d" file="../unseen_objects_40/006_red_marker/texture_map.png" />
+		<material name="006_red_marker_mat" texture="006_red_marker_tex" specular="0.5" shininess="0.5" />
+		<mesh name="006_red_marker_visual" file="../unseen_objects_40/006_red_marker/textured.obj" scale="1.4 1.4 1.4" />
+		<mesh name="006_red_marker_col" file="../unseen_objects_40/006_red_marker/textured_vhacd.obj" scale="1.4 1.4 1.4" />
+
+		<!-- 007: 遥控器 -->
+		<texture name="007_remote_controller_1_tex" type="2d" file="../unseen_objects_40/007_remote_controller_1/texture_map.png" />
+		<material name="007_remote_controller_1_mat" texture="007_remote_controller_1_tex" specular="0.5" shininess="0.5" />
+		<mesh name="007_remote_controller_1_visual" file="../unseen_objects_40/007_remote_controller_1/textured.obj" />
+		<mesh name="007_remote_controller_1_col" file="../unseen_objects_40/007_remote_controller_1/textured_vhacd.obj" />
+
+		<!-- 008: 驱虫剂 -->
+		<texture name="008_repellent_tex" type="2d" file="../unseen_objects_40/008_repellent/texture_map.png" />
+		<material name="008_repellent_mat" texture="008_repellent_tex" specular="0.5" shininess="0.5" />
+		<mesh name="008_repellent_visual" file="../unseen_objects_40/008_repellent/textured.obj" />
+		<mesh name="008_repellent_col" file="../unseen_objects_40/008_repellent/textured_vhacd.obj" />
+
+		<!-- 009: 洗发水 -->
+		<texture name="009_shampoo_tex" type="2d" file="../unseen_objects_40/009_shampoo/texture_map.png" />
+		<material name="009_shampoo_mat" texture="009_shampoo_tex" specular="0.5" shininess="0.5" />
+		<mesh name="009_shampoo_visual" file="../unseen_objects_40/009_shampoo/textured.obj" />
+		<mesh name="009_shampoo_col" file="../unseen_objects_40/009_shampoo/textured_vhacd.obj" />
+
+    </asset>
+
+    <worldbody>
+		<light pos="1.3 0.7 2.5" dir="0 0 -1" directional="true" />
+		<geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+		<geom name="x-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 1 0 0" size="0.01" rgba="1 0 0 1" />
+		<geom name="y-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 1 0" size="0.01" rgba="0 1 0 1" />
+		<geom name="z-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 0 1" size="0.01" rgba="0 0 1 1" />
+
+		<body name="mocap" mocap="true" pos="0.8 0.6 0">
+			<geom name="mocap" type="sphere" size="0.000001"/>
+		</body>
+
+        <!--
+        ============================================================
+        LLM探索场景布局设计 v3 (花露水版本)：
+
+        布局思路：
+        1. 遥控器(007)在中心，被瓶子围绕稍微遮挡
+        2. 瓶子类（花露水/漂白剂/蓝月亮/魔术清洁/洗发水）围成一圈
+        3. 需要探索移动找到遥控器
+        4. 两支马克笔已注释掉
+
+        坐标说明：
+        - 遥控器中心: (1.35, 0.60)
+        - 瓶子距中心约8-10cm
+        ============================================================
+        -->
+
+        <!-- ===== 瓶子围绕遥控器 ===== -->
+        <!-- 008: 花露水(驱虫剂) - 已注释
+        <body name="obj_008" pos="1.26 0.66 0.05" quat="0 0 0 1">
+            <joint name="obj_008" type="free" damping="0.1"/>
+            <geom name="obj_008_visual" type="mesh" mesh="008_repellent_visual" material="008_repellent_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_008_col" type="mesh" mesh="008_repellent_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+        -->
+
+        <!-- ===== 前排遮挡：高瓶子挡住视线 ===== -->
+
+        <!-- 001: 白色漂白剂 - 左前遮挡 -->
+        <body name="obj_001" pos="1.20 0.74 0.05" quat="0 0 0 1">
+            <joint name="obj_001" type="free" damping="0.1"/>
+            <geom name="obj_001_visual" type="mesh" mesh="001_bleach_cleanser_visual" material="001_bleach_cleanser_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_001_col" type="mesh" mesh="001_bleach_cleanser_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <!-- 007: 遥控器 - 中心目标 -->
+        <body name="obj_007" pos="1.35 0.80 0.05" quat="1 0 0 0">
+            <joint name="obj_007" type="free" damping="0.1"/>
+            <geom name="obj_007_visual" type="mesh" mesh="007_remote_controller_1_visual" material="007_remote_controller_1_mat" contype="0" conaffinity="0" mass="0.01"/>
+            <geom name="obj_007_col" type="mesh" mesh="007_remote_controller_1_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.04" rgba="1 1 1 0"/>
+        </body>
+
+        <!-- 002: 蓝月亮洗手液 - 右前遮挡 -->
+        <body name="obj_002" pos="1.26 0.94 0.05" quat="0 0 0 1">
+            <joint name="obj_002" type="free" damping="0.1"/>
+            <geom name="obj_002_visual" type="mesh" mesh="002_blue_moon_visual" material="002_blue_moon_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_002_col" type="mesh" mesh="002_blue_moon_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <!-- ===== 侧面遮挡 ===== -->
+
+        <!-- 004: 魔术清洁剂 - 左后遮挡 -->
+        <body name="obj_004" pos="1.46 0.64 0.05" quat="0 0 0 1">
+            <joint name="obj_004" type="free" damping="0.1"/>
+            <geom name="obj_004_visual" type="mesh" mesh="004_magic_clean_visual" material="004_magic_clean_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_004_col" type="mesh" mesh="004_magic_clean_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+
+        <!-- 009: 洗发水 - 右后遮挡 - 已注释
+        <body name="obj_009" pos="1.44 0.94 0.05" quat="0 0 0 1">
+            <joint name="obj_009" type="free" damping="0.1"/>
+            <geom name="obj_009_visual" type="mesh" mesh="009_shampoo_visual" material="009_shampoo_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_009_col" type="mesh" mesh="009_shampoo_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+        -->
+
+        <!-- ===== 后排/周围：小物体 ===== -->
+
+        <!-- 003: 明胶盒 - 后方 - 已注释
+        <body name="obj_003" pos="1.48 0.80 0.05" quat="0 0 0 1">
+            <joint name="obj_003" type="free" damping="0.1"/>
+            <geom name="obj_003_visual" type="mesh" mesh="003_gelatin_box_visual" material="003_gelatin_box_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_003_col" type="mesh" mesh="003_gelatin_box_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+        -->
+
+        <!-- 005: 粉色茶盒 - 右侧 - 已注释
+        <body name="obj_005" pos="1.35 1.00 0.05" quat="0 0 0 1">
+            <joint name="obj_005" type="free" damping="0.1"/>
+            <geom name="obj_005_visual" type="mesh" mesh="005_pink_tea_box_visual" material="005_pink_tea_box_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_005_col" type="mesh" mesh="005_pink_tea_box_col" contype="2" conaffinity="1" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+        -->
+
+        <!-- ===== 马克笔放在旁边（可见目标） ===== -->
+
+        <!-- 000: 黑色马克笔 - 已注释
+        <body name="obj_000" pos="1.32 0.65 0.82" quat="0.707 0 0 0.707">
+            <joint name="obj_000_joint" type="free" damping="0.1"/>
+            <geom name="obj_000_visual" type="mesh" mesh="000_black_marker_visual" material="000_black_marker_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_000_col" type="mesh" mesh="000_black_marker_col" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+        -->
+
+        <!-- 006: 红色马克笔 - 已注释
+        <body name="obj_006" pos="1.38 0.82 0.82" quat="0.707 0 0 0.707">
+            <joint name="obj_006_joint" type="free" damping="0.1"/>
+            <geom name="obj_006_visual" type="mesh" mesh="006_red_marker_visual" material="006_red_marker_mat" contype="0" conaffinity="0" mass="0.1"/>
+            <geom name="obj_006_col" type="mesh" mesh="006_red_marker_col" condim="3" friction="1 0.005 0.0001" mass="0.1" rgba="1 1 1 0"/>
+        </body>
+        -->
+
+		<!-- Zones (已注释) -->
+		<!--
+		<body name="zone_pickup" pos="1.4 0.6 0.01" quat="1 0 0 0">
+			<geom name="zone_pickup" type="box" size="0.2 0.6 0.01" rgba="0 1 0 0.1" contype="0" conaffinity="0"/>
+		</body>
+		<body name="zone_drop" pos="0.2 0.2 0.01" quat="1 0 0 0">
+			<geom name="zone_drop" type="box" size="0.2 0.2 0.01" rgba="1 0 0 0.1" contype="0" conaffinity="0"/>
+		</body>
+		-->
+
+        <!-- ===== 空中球形障碍物（更小，仅起引导作用） ===== -->
+        <body name="obstacle_sphere_1" pos="1.32 0.52 0.27">
+            <geom name="obs_sphere_1" type="sphere" size="0.07" rgba="0.9 0.15 0.15 0.7"
+                  contype="1" conaffinity="1" mass="0"/>
+        </body>
+        <body name="obstacle_sphere_2" pos="1.60 0.55 0.40">
+            <geom name="obs_sphere_2" type="sphere" size="0.077" rgba="0.95 0.7 0.1 0.7"
+                  contype="1" conaffinity="1" mass="0"/>
+        </body> 
+        <!--<body name="obstacle_sphere_3" pos="1.40 0.54 0.60">
+            <geom name="obs_sphere_3" type="sphere" size="0.08" rgba="0.15 0.15 0.9 0.7"
+                  contype="1" conaffinity="1" mass="0"/>
+        </body>-->
+        <!-- 放置目标标记 -->
+        <body name="place_target" pos="1.40 0.30 0.05">
+            <geom name="place_target_marker" type="cylinder" size="0.04 0.003" rgba="0.2 0.8 0.2 0.6"
+                  contype="0" conaffinity="0" mass="0"/>
+        </body>
+
+        <!-- Tables (已注释 - 物体直接放在地面) -->
+		<!--
+		<body name = "table1" euler="0 0 0" pos= "0.8 0 0.74" >
+		  <geom name = "table1" type="mesh" mesh="table" group="2" rgba="0.35 0.35 0.35 1" mass="0" contype="0" conaffinity="0"/>
+		</body>
+		<body name = "table2" euler="0 0 0" pos= "1.6 0 0.74" >
+		  <geom name = "table2" type="mesh" mesh="table" group="2" rgba="0.35 0.35 0.35 1" mass="0" contype="0" conaffinity="0"/>
+		</body>
+		<body name="simple_table" pos="0.8 0.6 0.77" quat="1 0 0 0">
+			<geom name="simple_table" type="box" size="0.8 0.6 0.05" rgba="0.5 0.5 0.5 0" contype="1" conaffinity="1"/>
+		</body>
+		-->
+    </worldbody>
+
+    <contact>
+		<exclude body1="flange" body2="2f85_base" />
+		<exclude body1="wrist_3_link" body2="2f85_base" />
+		<exclude body1="wrist_2_link" body2="2f85_base" />
+	</contact>
+
+	<equality>
+		<weld name="attach" body1="flange" body2="2f85_base" relpose="0 0.0064 0.0635 1 0 0 0" active="true" />
+		<weld name="attach_mocap" body1="mocap" body2="ur5e_base" active="false" />
+	</equality>
+
+</mujoco>

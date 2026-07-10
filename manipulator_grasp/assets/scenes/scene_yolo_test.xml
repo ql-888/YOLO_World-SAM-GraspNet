@@ -1,0 +1,150 @@
+<mujoco model="scene_yolo_test">
+    <compiler angle="radian" autolimits="true" />
+    
+    <option timestep="0.002" integrator="implicitfast" solver="PGS" gravity="0 0 -9.82" cone="elliptic"/>
+
+    <statistic center="0 0 0" extent="1.0" />
+
+    <visual>
+        <headlight diffuse="0.8 0.8 0.8" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1" />
+        <rgba haze="0.15 0.25 0.35 1" />
+        <global azimuth="180" elevation="-90" />
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+
+        <!-- Unseen Objects Meshes and Materials -->
+		
+		<!-- 000: 黑色马克笔 (Black Marker) -->
+		<texture name="000_black_marker_tex" type="2d" file="../unseen_objects_40/000_black_marker/texture_map.png" />
+		<material name="000_black_marker_mat" texture="000_black_marker_tex" specular="0.5" shininess="0.5" />
+		<mesh name="000_black_marker_visual" file="../unseen_objects_40/000_black_marker/textured.obj" />
+		<mesh name="000_black_marker_col" file="../unseen_objects_40/000_black_marker/textured_vhacd.obj" />
+
+		<!-- 001: 漂白清洁剂 (Bleach Cleanser) - 使用纯色 -->
+		<material name="001_bleach_cleanser_mat" rgba="0.9 0.9 0.9 1" specular="0.5" shininess="0.5" />
+		<mesh name="001_bleach_cleanser_visual" file="../unseen_objects_40/001_bleach_cleanser/textured.obj" />
+		<mesh name="001_bleach_cleanser_col" file="../unseen_objects_40/001_bleach_cleanser/textured_vhacd.obj" />
+
+		<!-- 002: 蓝月亮洗手液 (Blue Moon) -->
+		<texture name="002_blue_moon_tex" type="2d" file="../unseen_objects_40/002_blue_moon/texture_map.png" />
+		<material name="002_blue_moon_mat" texture="002_blue_moon_tex" specular="0.5" shininess="0.5" />
+		<mesh name="002_blue_moon_visual" file="../unseen_objects_40/002_blue_moon/textured.obj" />
+		<mesh name="002_blue_moon_col" file="../unseen_objects_40/002_blue_moon/textured_vhacd.obj" />
+
+		<!-- 003: 明胶盒 (Gelatin Box) -->
+		<texture name="003_gelatin_box_tex" type="2d" file="../unseen_objects_40/003_gelatin_box/texture_map.png" />
+		<material name="003_gelatin_box_mat" texture="003_gelatin_box_tex" specular="0.5" shininess="0.5" />
+		<mesh name="003_gelatin_box_visual" file="../unseen_objects_40/003_gelatin_box/textured.obj" />
+		<mesh name="003_gelatin_box_col" file="../unseen_objects_40/003_gelatin_box/textured_vhacd.obj" />
+
+		<!-- 004: 魔术清洁剂 (Magic Clean) -->
+		<texture name="004_magic_clean_tex" type="2d" file="../unseen_objects_40/004_magic_clean/texture_map.png" />
+		<material name="004_magic_clean_mat" texture="004_magic_clean_tex" specular="0.5" shininess="0.5" />
+		<mesh name="004_magic_clean_visual" file="../unseen_objects_40/004_magic_clean/textured.obj" />
+		<mesh name="004_magic_clean_col" file="../unseen_objects_40/004_magic_clean/textured_vhacd.obj" />
+
+		<!-- 005: 粉色茶盒 (Pink Tea Box) -->
+		<texture name="005_pink_tea_box_tex" type="2d" file="../unseen_objects_40/005_pink_tea_box/texture_map.png" />
+		<material name="005_pink_tea_box_mat" texture="005_pink_tea_box_tex" specular="0.5" shininess="0.5" />
+		<mesh name="005_pink_tea_box_visual" file="../unseen_objects_40/005_pink_tea_box/textured.obj" />
+		<mesh name="005_pink_tea_box_col" file="../unseen_objects_40/005_pink_tea_box/textured_vhacd.obj" />
+
+		<!-- 006: 红色马克笔 (Red Marker) -->
+		<texture name="006_red_marker_tex" type="2d" file="../unseen_objects_40/006_red_marker/texture_map.png" />
+		<material name="006_red_marker_mat" texture="006_red_marker_tex" specular="0.5" shininess="0.5" />
+		<mesh name="006_red_marker_visual" file="../unseen_objects_40/006_red_marker/textured.obj" />
+		<mesh name="006_red_marker_col" file="../unseen_objects_40/006_red_marker/textured_vhacd.obj" />
+
+		<!-- 007: 遥控器 (Remote Controller) -->
+		<texture name="007_remote_controller_1_tex" type="2d" file="../unseen_objects_40/007_remote_controller_1/texture_map.png" />
+		<material name="007_remote_controller_1_mat" texture="007_remote_controller_1_tex" specular="0.5" shininess="0.5" />
+		<mesh name="007_remote_controller_1_visual" file="../unseen_objects_40/007_remote_controller_1/textured.obj" />
+		<mesh name="007_remote_controller_1_col" file="../unseen_objects_40/007_remote_controller_1/textured_vhacd.obj" />
+
+		<!-- 008: 驱虫剂 (Repellent) -->
+		<texture name="008_repellent_tex" type="2d" file="../unseen_objects_40/008_repellent/texture_map.png" />
+		<material name="008_repellent_mat" texture="008_repellent_tex" specular="0.5" shininess="0.5" />
+		<mesh name="008_repellent_visual" file="../unseen_objects_40/008_repellent/textured.obj" />
+		<mesh name="008_repellent_col" file="../unseen_objects_40/008_repellent/textured_vhacd.obj" />
+
+		<!-- 009: 洗发水 (Shampoo) -->
+		<texture name="009_shampoo_tex" type="2d" file="../unseen_objects_40/009_shampoo/texture_map.png" />
+		<material name="009_shampoo_mat" texture="009_shampoo_tex" specular="0.5" shininess="0.5" />
+		<mesh name="009_shampoo_visual" file="../unseen_objects_40/009_shampoo/textured.obj" />
+		<mesh name="009_shampoo_col" file="../unseen_objects_40/009_shampoo/textured_vhacd.obj" />
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 4.0" dir="0 0 -1" directional="true" />
+        <geom name="floor" size="10 10 0.05" type="plane" material="groundplane" />
+
+        <!-- 排列物体：2行5列，间隔0.3米 -->
+        
+        <!-- 第一行 -->
+        <body name="obj_000" pos="-0.6 0.2 0.05" quat="0.707 0 0 0.707">
+            <freejoint/> <!-- 允许移动 -->
+            <geom name="obj_000_visual" type="mesh" mesh="000_black_marker_visual" material="000_black_marker_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_000_col" type="mesh" mesh="000_black_marker_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_001" pos="-0.3 0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_001_visual" type="mesh" mesh="001_bleach_cleanser_visual" material="001_bleach_cleanser_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_001_col" type="mesh" mesh="001_bleach_cleanser_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_002" pos="0.0 0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_002_visual" type="mesh" mesh="002_blue_moon_visual" material="002_blue_moon_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_002_col" type="mesh" mesh="002_blue_moon_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_003" pos="0.3 0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_003_visual" type="mesh" mesh="003_gelatin_box_visual" material="003_gelatin_box_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_003_col" type="mesh" mesh="003_gelatin_box_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_004" pos="0.6 0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_004_visual" type="mesh" mesh="004_magic_clean_visual" material="004_magic_clean_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_004_col" type="mesh" mesh="004_magic_clean_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <!-- 第二行 -->
+        <body name="obj_005" pos="-0.6 -0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_005_visual" type="mesh" mesh="005_pink_tea_box_visual" material="005_pink_tea_box_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_005_col" type="mesh" mesh="005_pink_tea_box_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_006" pos="-0.3 -0.2 0.05" quat="0.707 0 0 0.707">
+            <freejoint/>
+            <geom name="obj_006_visual" type="mesh" mesh="006_red_marker_visual" material="006_red_marker_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_006_col" type="mesh" mesh="006_red_marker_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_007" pos="0.0 -0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_007_visual" type="mesh" mesh="007_remote_controller_1_visual" material="007_remote_controller_1_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_007_col" type="mesh" mesh="007_remote_controller_1_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_008" pos="0.3 -0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_008_visual" type="mesh" mesh="008_repellent_visual" material="008_repellent_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_008_col" type="mesh" mesh="008_repellent_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+        <body name="obj_009" pos="0.6 -0.2 0.05" quat="0 0 0 1">
+            <freejoint/>
+            <geom name="obj_009_visual" type="mesh" mesh="009_shampoo_visual" material="009_shampoo_mat" contype="0" conaffinity="0" mass="0.05"/>
+            <geom name="obj_009_col" type="mesh" mesh="009_shampoo_col" condim="6" friction="0.8 0.1 0.002" mass="0.05" rgba="1 1 1 0"/>
+        </body>
+
+    </worldbody>
+</mujoco>

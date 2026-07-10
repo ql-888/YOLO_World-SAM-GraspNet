@@ -1,0 +1,121 @@
+<mujoco model="scene_conveyor">
+
+    <include file="/home/user/Desktop/YOLO_World-SAM-GraspNet/manipulator_grasp/assets/universal_robots_ur5e/ur5e_conveyor.xml" />
+    <include file="../robotiq_2f85/2f85.xml" />
+
+    <compiler angle="radian" autolimits="true" />
+	
+    <option timestep="0.002" integrator="implicitfast" solver="PGS" gravity="0 0 -9.82"
+            cone="elliptic">
+    </option>
+
+    <statistic center="1.8 1.1 1.7" extent="0.8" meansize="0.08" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0 0 0" />
+        <rgba haze="0.15 0.25 0.35 1" />
+		<global azimuth="210" elevation="-35" offheight="1280" offwidth="1280"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+                 height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+                 rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+                  reflectance="0.2" />
+
+        <!-- Conveyor Material -->
+        <material name="conveyor_mat" rgba="0.1 0.1 0.1 1" reflectance="0.5"/>
+        <material name="bin_mat" rgba="0.0 0.0 1.0 1" reflectance="0.5"/> <!-- Blue Bin -->
+        <material name="red_box_mat" rgba="1.0 0.0 0.0 1" reflectance="0.5"/> <!-- Red Box -->
+
+		<!-- D435i Camera Meshes (MuJoCo-compatible OBJ format) -->
+		<!-- Using bright red color for easy visibility -->
+		<material name="d435i_Black_Acrylic" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_Cameras_Gray" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Emitter_Lens" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Lens" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_IR_Rim" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_Metal_Casing" rgba="1.0 0.0 0.0 1"/>
+		<material name="d435i_RGB_Pupil" rgba="1.0 0.0 0.0 1"/>
+		
+		<mesh file="../realsense_d435/d435i_0.obj"/>
+		<mesh file="../realsense_d435/d435i_1.obj"/>
+		<mesh file="../realsense_d435/d435i_2.obj"/>
+		<mesh file="../realsense_d435/d435i_3.obj"/>
+		<mesh file="../realsense_d435/d435i_4.obj"/>
+		<mesh file="../realsense_d435/d435i_5.obj"/>
+		<mesh file="../realsense_d435/d435i_6.obj"/>
+		<mesh file="../realsense_d435/d435i_7.obj"/>
+		<mesh file="../realsense_d435/d435i_8.obj"/>
+		
+		<!-- Camera Mounting Bracket -->
+		<mesh name="bracket" file="../camera_bracket/bracket.stl"/>
+		<material name="bracket_material" rgba="0.7 0.7 0.7 1"/>
+    </asset>
+...
+    <worldbody>
+		<light pos="1.3 0.7 2.5" dir="0 0 -1" directional="true" />
+		<geom name="floor" size="0 0 0.05" type="plane" material="groundplane" />
+		
+        <!-- Axes -->
+		<geom name="x-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 1 0 0" size="0.01" rgba="1 0 0 1" />
+		<geom name="y-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 1 0" size="0.01" rgba="0 1 0 1" />
+		<geom name="z-aixs" group="2" type="cylinder" contype="0" conaffinity="0"
+			fromto="0 0 0 0 0 1" size="0.01" rgba="0 0 1 1" />
+
+        <!-- Mocap for debugging -->
+		<body name="mocap" mocap="true" pos="0.8 0.6 0.74">
+			<geom name="mocap" type="sphere" size="0.000001"/>
+		</body>
+
+        <!-- Conveyor Belt -->
+        <!-- Robot Base at Z=0. -->
+        <!-- Conveyor relative to Robot Base in ROS was Z=-0.2. -->
+        <!-- But MuJoCo floor is Z=0. Robot is at Z=0. -->
+        <!-- Let's put Conveyor on Floor (Z=0). Height 0.2. Center Z=0.1. -->
+        <body name="conveyor_belt" pos="0.8 -0.1 0.1"> 
+             <geom name="conveyor_geom" type="box" size="2.5 0.5 0.1" material="conveyor_mat" friction="0.0 0.0 0.0"/>
+        </body>
+
+        <!-- Collection Bin -->
+        <!-- Bin on floor. -->
+        <body name="bin" pos="0.3 0.7 0.0">
+            <!-- Bottom -->
+            <geom name="bin_bottom" type="box" size="0.2 0.2 0.01" pos="0 0 0.01" material="bin_mat"/>
+            <!-- Walls (Height 0.1m, Thickness 0.01m) -->
+            <geom name="bin_left" type="box" size="0.01 0.2 0.05" pos="-0.19 0 0.06" material="bin_mat"/>
+            <geom name="bin_right" type="box" size="0.01 0.2 0.05" pos="0.19 0 0.06" material="bin_mat"/>
+            <geom name="bin_front" type="box" size="0.2 0.01 0.05" pos="0 -0.19 0.06" material="bin_mat"/>
+            <geom name="bin_back" type="box" size="0.2 0.01 0.05" pos="0 0.19 0.06" material="bin_mat"/>
+        </body>
+
+        <!-- Red Box (Target) -->
+        <!-- On Conveyor. Z = ConveyorHeight(0.2) + HalfBoxHeight(0.0125) = 0.2125 -->
+        <body name="red_box_1" pos="0.8 -0.1 0.215" quat="1 0 0 0">
+            <freejoint/> <!-- Allows it to move -->
+            <geom name="red_box_1" type="box" size="0.05 0.0375 0.0125" material="red_box_mat" condim="4" friction="1 1 0.001" mass="0.05"/>
+        </body>
+
+        <body name="red_box_2" pos="0.9 -0.2 0.215" quat="0.7071 0 0 0.7071">
+            <freejoint/>
+            <geom name="red_box_2" type="box" size="0.05 0.0375 0.0125" material="red_box_mat" condim="4" friction="1 1 0.001" mass="0.05"/>
+        </body>
+
+    </worldbody>
+
+    <contact>
+		<exclude body1="flange" body2="2f85_base" />
+		<exclude body1="wrist_3_link" body2="2f85_base" />
+		<exclude body1="wrist_2_link" body2="2f85_base" />
+	</contact>
+
+	<equality>
+		<weld name="attach" body1="flange" body2="2f85_base" relpose="0 0.0064 0.0635 1 0 0 0" active="true" />
+		<weld name="attach_mocap" body1="mocap" body2="ur5e_base" active="false" />
+	</equality>
+
+</mujoco>

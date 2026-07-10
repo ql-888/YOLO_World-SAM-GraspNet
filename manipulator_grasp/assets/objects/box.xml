@@ -1,0 +1,8 @@
+<mujoco model="box_obj">
+  <worldbody>
+    <body name="box">
+      <joint name="box_joint" type="free" damping="0.1"/>
+      <geom name="box_geom" type="box" size="0.025 0.025 0.025" rgba="0.6 0.4 0.2 1" density="600"/>
+    </body>
+  </worldbody>
+</mujoco>
